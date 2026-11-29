@@ -1,1 +1,1464 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CONSTRUTOR IA • 10 Profissionais Uniformizados</title>
+  <style>
+    :root {
+      --bg: #05080f;
+      --panel: #0b1220;
+      --panel-2: #111b2e;
+      --cyan: #00e5ff;
+      --blue: #38bdf8;
+      --amber: #f59e0b;
+      --mint: #10b981;
+      --violet: #a855f7;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e3a5f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(180deg, #0b1426 0%, #070c17 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .badge-neon {
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+    }
+
+    .brand h1 {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .hud-stats {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 10px;
+      color: var(--cyan);
+    }
+
+    .btn-ai-top {
+      background: var(--panel-2);
+      border: 1.5px solid var(--cyan);
+      color: var(--cyan);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .btn-ai-top.active {
+      background: linear-gradient(90deg, var(--cyan), var(--mint));
+      color: #041019;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+    }
+
+    .btn-voice-top {
+      background: var(--panel-2);
+      border: 1.5px solid var(--amber);
+      color: var(--amber);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .btn-voice-top.active {
+      background: linear-gradient(90deg, var(--amber), #fbbf24);
+      color: #05080f;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+    }
+
+    #lobbyModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.94);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .lobby-card {
+      background: var(--panel);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.18);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 560px;
+      padding: 18px;
+      margin: auto;
+    }
+
+    .lobby-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .lobby-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .input-row input {
+      flex: 1;
+      background: #060b14;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input-row input:focus {
+      border-color: var(--cyan);
+    }
+
+    .workers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .worker-option {
+      background: var(--panel-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.18s;
+      text-align: left;
+    }
+
+    .worker-option.selected {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.25);
+    }
+
+    .worker-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #05080f;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .worker-info h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .worker-info p {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      color: #041019;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .main-wrap {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #060b14;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--mint));
+      transition: width 0.25s ease;
+    }
+
+    .detail-meters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .meter-chip {
+      background: #060b14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 6px;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .canvas-card {
+      position: relative;
+      background: #060b14;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 335px;
+      touch-action: none;
+    }
+
+    .floating-feed {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      gap: 6px;
+    }
+
+    .feed-chip {
+      background: rgba(5, 8, 15, 0.84);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .service-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .service-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .btn-service {
+      border: 1.5px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.14s;
+    }
+
+    .btn-service:active {
+      transform: scale(0.98);
+      border-color: var(--cyan);
+    }
+
+    .btn-service.wall { border-color: rgba(249, 115, 22, 0.65); color: #fdba74; }
+    .btn-service.plaster { border-color: rgba(148, 163, 184, 0.65); color: #e2e8f0; }
+    .btn-service.floor { border-color: rgba(0, 229, 255, 0.65); color: var(--cyan); }
+    .btn-service.paint { border-color: rgba(16, 185, 129, 0.65); color: #6ee7b7; }
+
+    .svc-pct {
+      font-size: 11px;
+      background: rgba(5, 8, 15, 0.65);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .controls-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 46px);
+      grid-template-rows: repeat(2, 44px);
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .ctrl-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:active {
+      background: var(--cyan);
+      color: #041019;
+    }
+
+    .actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .btn-work {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      color: #05080f;
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-ai-main {
+      background: var(--panel-2);
+      border: 1.5px solid var(--cyan);
+      color: var(--cyan);
+      border-radius: 12px;
+      padding: 9px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .btn-ai-main.active {
+      background: linear-gradient(90deg, var(--cyan), var(--mint));
+      color: #041019;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+    }
+
+    .voice-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-voice-ctrl {
+      flex: 1;
+      background: var(--panel-2);
+      border: 1.5px solid var(--amber);
+      color: var(--amber);
+      border-radius: 11px;
+      padding: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+
+    .btn-voice-ctrl.active {
+      background: var(--amber);
+      color: #05080f;
+    }
+
+    .btn-mic-cmd {
+      flex: 1;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1.5px solid var(--blue);
+      color: var(--blue);
+      border-radius: 11px;
+      padding: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .roster-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .roster-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    .roster-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .roster-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .roster-item.active-player {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+    }
+
+    .tag-you {
+      background: var(--cyan);
+      color: #05080f;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 10px;
+    }
+
+    .tag-ai {
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--muted);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="lobbyModal">
+    <div class="lobby-card">
+      <div class="lobby-title">CONSTRUTOR IA • 10 UNIFORMIZADOS</div>
+      <div class="lobby-sub">Escolha seu profissional com uniforme exclusivo, ative Com IA e use a opção de Voz para narrar e comandar a obra.</div>
+
+      <div class="input-row">
+        <input type="text" id="playerNameInput" maxlength="16" placeholder="Digite seu nome ou apelido..." value="Mestre José" />
+      </div>
+
+      <div class="workers-grid" id="workersGrid"></div>
+
+      <button class="btn-primary" id="startWorkBtn">ENTRAR NA OBRA E COMEÇAR</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <span class="badge-neon">OBRA 10X</span>
+      <h1>Construtor IA</h1>
+    </div>
+    <div class="hud-stats">
+      <button class="btn-voice-top" id="topVoiceToggleBtn">🔊 VOZ: OFF</button>
+      <button class="btn-ai-top" id="topAiToggleBtn">🤖 COM IA: OFF</button>
+      <div class="stat-pill" id="hudProgress">0%</div>
+      <div class="stat-pill" id="hudXp">0 XP</div>
+    </div>
+  </header>
+
+  <div class="main-wrap">
+    <div class="progress-box">
+      <div class="progress-top">
+        <span id="stageLabel">Etapa 1/6: Alicerce e Baldrame</span>
+        <span id="playerRoleBadge" style="color: var(--amber);">Você: Pedreiro Alvenaria</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="detail-meters">
+        <div class="meter-chip" id="meterWall">Parede: 0%</div>
+        <div class="meter-chip" id="meterPlaster">Reboco: 0%</div>
+        <div class="meter-chip" id="meterFloor">Piso: 0%</div>
+        <div class="meter-chip" id="meterPaint">Pintura: 0%</div>
+      </div>
+    </div>
+
+    <div class="canvas-card">
+      <div class="floating-feed">
+        <div class="feed-chip" id="liveActionText">Equipe uniformizada pronta!</div>
+        <div class="feed-chip" id="speedChip">Controle: Manual</div>
+      </div>
+      <canvas id="obraCanvas" width="700" height="335"></canvas>
+    </div>
+
+    <div class="service-bar">
+      <div class="service-title">
+        <span>SERVIÇOS DA OBRA (TOQUE PARA EXECUTAR)</span>
+        <span style="color: var(--muted);">+15 XP</span>
+      </div>
+      <div class="service-grid">
+        <button class="btn-service wall" id="btnRaiseWall">
+          <span>🧱 Levanta Parede</span>
+          <span class="svc-pct" id="pctBtnWall">0%</span>
+        </button>
+        <button class="btn-service plaster" id="btnPlaster">
+          <span>🪨 Reboco</span>
+          <span class="svc-pct" id="pctBtnPlaster">0%</span>
+        </button>
+        <button class="btn-service floor" id="btnFloor">
+          <span>⬜ Piso</span>
+          <span class="svc-pct" id="pctBtnFloor">0%</span>
+        </button>
+        <button class="btn-service paint" id="btnPaint">
+          <span>🎨 Pintura</span>
+          <span class="svc-pct" id="pctBtnPaint">0%</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="controls-panel">
+      <div class="dpad">
+        <div></div>
+        <button class="ctrl-btn" data-dir="up">▲</button>
+        <div></div>
+        <button class="ctrl-btn" data-dir="left">◀</button>
+        <button class="ctrl-btn" data-dir="down">▼</button>
+        <button class="ctrl-btn" data-dir="right">▶</button>
+      </div>
+      <div class="actions-col">
+        <button class="btn-work" id="workActionBtn">TRABALHAR AGORA (+XP)</button>
+        <button class="btn-ai-main" id="toggleAutoBtn">🤖 JOGAR COM IA: OFF</button>
+        <div class="voice-row">
+          <button class="btn-voice-ctrl" id="toggleVoiceBtn">🔊 VOZ: OFF</button>
+          <button class="btn-mic-cmd" id="micCommandBtn">🎙️ FALAR</button>
+        </div>
+        <button class="btn-secondary" id="switchWorkerBtn">Trocar Uniforme / Boneco</button>
+      </div>
+    </div>
+
+    <div class="roster-box">
+      <div class="roster-header">
+        <span>10 PROFISSIONAIS E UNIFORMES (TOQUE PARA ASSUMIR)</span>
+        <button class="btn-secondary" style="padding:4px 8px;" id="resetHouseBtn">Nova Casa</button>
+      </div>
+      <div class="roster-list" id="rosterList"></div>
+    </div>
+  </div>
+
+  <script>
+    const PROFESSIONS = [
+      {
+        id: 0, role: "Mestre de Obras", uniformDesc: "Jaleco branco técnico + faixa ciano",
+        task: "Coordena projeto e equipe",
+        shirt: "#f8fafc", stripe: "#00e5ff", pants: "#0f172a", hat: "#ffffff", tool: "blueprint", stageFocus: 0
+      },
+      {
+        id: 1, role: "Pedreiro Alicerce", uniformDesc: "Macacão azul-marinho + faixa laranja",
+        task: "Cava valas e concreta base",
+        shirt: "#1d4ed8", stripe: "#f97316", pants: "#1e3a8a", hat: "#f97316", tool: "shovel", stageFocus: 0
+      },
+      {
+        id: 2, role: "Servente Massa", uniformDesc: "Colete cinza-obra + faixa refletiva",
+        task: "Prepara massa na betoneira",
+        shirt: "#64748b", stripe: "#e2e8f0", pants: "#334155", hat: "#38bdf8", tool: "bucket", stageFocus: 1
+      },
+      {
+        id: 3, role: "Pedreiro Alvenaria", uniformDesc: "Uniforme laranja-obra + faixa amarela",
+        task: "Levanta paredes de tijolo",
+        shirt: "#ea580c", stripe: "#facc15", pants: "#431407", hat: "#facc15", tool: "trowel", stageFocus: 1
+      },
+      {
+        id: 4, role: "Armador Ferragem", uniformDesc: "Uniforme grafite + colete ouro",
+        task: "Monta colunas e ferragens",
+        shirt: "#374151", stripe: "#eab308", pants: "#111827", hat: "#ef4444", tool: "rebar", stageFocus: 2
+      },
+      {
+        id: 5, role: "Carpinteiro Laje", uniformDesc: "Camisa roxa + avental marrom",
+        task: "Assenta piso e escora laje",
+        shirt: "#7e22ce", stripe: "#d97706", pants: "#3b0764", hat: "#f59e0b", tool: "hammer", stageFocus: 2
+      },
+      {
+        id: 6, role: "Telhadista", uniformDesc: "Uniforme vermelho-telha + cinto",
+        task: "Monta estrutura e telhas",
+        shirt: "#dc2626", stripe: "#fef08a", pants: "#450a0a", hat: "#ffffff", tool: "tile", stageFocus: 3
+      },
+      {
+        id: 7, role: "Encanador", uniformDesc: "Macacão azul-turquesa hidráulico",
+        task: "Instala tubos e caixa d'água",
+        shirt: "#0891b2", stripe: "#bae6fd", pants: "#164e63", hat: "#3b82f6", tool: "pipe", stageFocus: 4
+      },
+      {
+        id: 8, role: "Eletricista", uniformDesc: "Uniforme verde-segurança + faixa",
+        task: "Passa fios e instala quadros",
+        shirt: "#059669", stripe: "#fde047", pants: "#064e3b", hat: "#facc15", tool: "wire", stageFocus: 4
+      },
+      {
+        id: 9, role: "Pintor Acabamento", uniformDesc: "Macacão branco-pintor + faixa menta",
+        task: "Faz reboco e pintura final",
+        shirt: "#e2e8f0", stripe: "#10b981", pants: "#cbd5e1", hat: "#10b981", tool: "roller", stageFocus: 5
+      }
+    ];
+
+    const STAGES = [
+      "Etapa 1/6: Alicerce e Baldrame",
+      "Etapa 2/6: Levantando Paredes (Tijolos)",
+      "Etapa 3/6: Colunas, Piso e Laje",
+      "Etapa 4/6: Madeiramento e Telhado",
+      "Etapa 5/6: Hidráulica e Elétrica",
+      "Etapa 6/6: Reboco, Pintura e Chave!"
+    ];
+
+    let selectedProfessionId = 3;
+    let playerName = "Mestre José";
+    let autoPilot = false;
+    let voiceEnabled = false;
+    let playerXp = 0;
+    let buildPoints = 0;
+    const MAX_BUILD_POINTS = 600;
+    let lastSpokenTime = 0;
+
+    let serviceProgress = { wall: 0, plaster: 0, floor: 0, paint: 0 };
+    let workers = [];
+    let particles = [];
+    let keys = { up: false, down: false, left: false, right: false };
+
+    const canvas = document.getElementById("obraCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function speakText(text, force = false) {
+      if (!voiceEnabled) return;
+      if (!("speechSynthesis" in window)) return;
+      const now = Date.now();
+      if (!force && now - lastSpokenTime < 2200) return;
+      lastSpokenTime = now;
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "pt-BR";
+      utterance.rate = 1.05;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function syncVoiceButtonsUI() {
+      const topVoiceBtn = document.getElementById("topVoiceToggleBtn");
+      const ctrlVoiceBtn = document.getElementById("toggleVoiceBtn");
+      if (voiceEnabled) {
+        topVoiceBtn.textContent = "🔊 VOZ: ON";
+        topVoiceBtn.classList.add("active");
+        ctrlVoiceBtn.textContent = "🔊 VOZ: ON";
+        ctrlVoiceBtn.classList.add("active");
+      } else {
+        topVoiceBtn.textContent = "🔊 VOZ: OFF";
+        topVoiceBtn.classList.remove("active");
+        ctrlVoiceBtn.textContent = "🔊 VOZ: OFF";
+        ctrlVoiceBtn.classList.remove("active");
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    function toggleVoiceMode() {
+      voiceEnabled = !voiceEnabled;
+      syncVoiceButtonsUI();
+      if (voiceEnabled) {
+        speakText("Opção de voz ativada. Narrando a obra em português.", true);
+        document.getElementById("liveActionText").textContent = "🔊 Opção de Voz ativada!";
+      } else {
+        document.getElementById("liveActionText").textContent = "🔇 Opção de Voz desligada.";
+      }
+    }
+
+    function listenVoiceCommand() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        document.getElementById("liveActionText").textContent = "Reconhecimento de voz não suportado neste navegador.";
+        return;
+      }
+      const rec = new SpeechRecognition();
+      rec.lang = "pt-BR";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      document.getElementById("liveActionText").textContent = "🎙️ Ouvindo seu comando de voz...";
+      rec.onresult = (event) => {
+        const spoken = event.results[0][0].transcript.toLowerCase();
+        document.getElementById("liveActionText").textContent = `🎙️ Você disse: "${spoken}"`;
+
+        if (spoken.includes("parede") || spoken.includes("tijolo")) {
+          applySpecificService("wall", true);
+        } else if (spoken.includes("reboco") || spoken.includes("massa")) {
+          applySpecificService("plaster", true);
+        } else if (spoken.includes("piso") || spoken.includes("cerâmica")) {
+          applySpecificService("floor", true);
+        } else if (spoken.includes("pintura") || spoken.includes("pintar")) {
+          applySpecificService("paint", true);
+        } else if (spoken.includes("com ia") || spoken.includes("automático") || spoken.includes("ia")) {
+          if (!autoPilot) toggleAiMode();
+        } else {
+          const me = workers.find(w => w.id === selectedProfessionId);
+          if (me) performWork(me, true);
+        }
+      };
+      rec.onerror = () => {
+        document.getElementById("liveActionText").textContent = "Não captei o áudio. Tente falar novamente.";
+      };
+      rec.start();
+    }
+
+    const workersGrid = document.getElementById("workersGrid");
+    function renderLobbyChoices() {
+      workersGrid.innerHTML = "";
+      PROFESSIONS.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "worker-option" + (p.id === selectedProfessionId ? " selected" : "");
+        div.innerHTML = `
+          <div class="worker-avatar" style="background:linear-gradient(135deg, ${p.shirt}, ${p.stripe});">${p.id + 1}</div>
+          <div class="worker-info">
+            <h4>${p.role}</h4>
+            <p>${p.uniformDesc}</p>
+          </div>
+        `;
+        div.onclick = () => {
+          selectedProfessionId = p.id;
+          renderLobbyChoices();
+        };
+        workersGrid.appendChild(div);
+      });
+    }
+    renderLobbyChoices();
+
+    function initWorkers() {
+      workers = PROFESSIONS.map((p, idx) => ({
+        ...p,
+        name: idx === selectedProfessionId ? playerName : `IA #${idx + 1}`,
+        x: 70 + (idx % 5) * 130,
+        y: 255 + Math.floor(idx / 5) * 32,
+        targetX: 250 + Math.random() * 200,
+        targetY: 255,
+        stepPhase: Math.random() * Math.PI * 2,
+        xp: 0,
+        cooldown: 0,
+        holding: "tijolo"
+      }));
+      updateRosterUI();
+    }
+
+    function updateRosterUI() {
+      const rosterList = document.getElementById("rosterList");
+      rosterList.innerHTML = "";
+      workers.forEach(w => {
+        const isYou = w.id === selectedProfessionId;
+        const item = document.createElement("div");
+        item.className = "roster-item" + (isYou ? " active-player" : "");
+        item.innerHTML = `
+          <span><strong style="color:${w.stripe}">■</strong> ${w.role}</span>
+          <span class="${isYou ? "tag-you" : "tag-ai"}">${isYou ? (autoPilot ? "VOCÊ + IA" : "VOCÊ") : "IA " + w.xp + "xp"}</span>
+        `;
+        item.onclick = () => {
+          selectedProfessionId = w.id;
+          workers.forEach(wk => {
+            wk.name = wk.id === selectedProfessionId ? playerName : `IA #${wk.id + 1}`;
+          });
+          document.getElementById("playerRoleBadge").textContent = `Você: ${w.role}`;
+          const msg = `${playerName} vestiu uniforme de ${w.role}!`;
+          document.getElementById("liveActionText").textContent = msg;
+          speakText(msg, true);
+          updateRosterUI();
+        };
+        rosterList.appendChild(item);
+      });
+    }
+
+    function syncAiButtonsUI() {
+      const topBtn = document.getElementById("topAiToggleBtn");
+      const mainBtn = document.getElementById("toggleAutoBtn");
+      const speedChip = document.getElementById("speedChip");
+
+      if (autoPilot) {
+        topBtn.textContent = "🤖 COM IA: ON";
+        topBtn.classList.add("active");
+        mainBtn.textContent = "🤖 JOGAR COM IA: ON (AUTO)";
+        mainBtn.classList.add("active");
+        speedChip.textContent = "Modo: 10 Bonecos com IA";
+      } else {
+        topBtn.textContent = "🤖 COM IA: OFF";
+        topBtn.classList.remove("active");
+        mainBtn.textContent = "🤖 JOGAR COM IA: OFF";
+        mainBtn.classList.remove("active");
+        speedChip.textContent = "Modo: Manual + 9 IAs";
+      }
+      updateRosterUI();
+    }
+
+    function toggleAiMode() {
+      autoPilot = !autoPilot;
+      syncAiButtonsUI();
+      const msg = autoPilot
+        ? "Modo Com IA ativado! Todos os 10 profissionais trabalhando automaticamente."
+        : "Modo Manual ativado! Controle seu boneco na obra.";
+      document.getElementById("liveActionText").textContent = msg;
+      speakText(msg, true);
+    }
+
+    function spawnParticles(x, y, color) {
+      for (let i = 0; i < 8; i++) {
+        particles.push({
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: -Math.random() * 2.8 - 0.5,
+          life: 24,
+          color
+        });
+      }
+    }
+
+    function applySpecificService(serviceKey, isManualPlayer = true) {
+      const me = workers.find(w => w.id === selectedProfessionId) || workers[0];
+      const deltaPct = isManualPlayer ? 10 : 4;
+      serviceProgress[serviceKey] = Math.min(100, serviceProgress[serviceKey] + deltaPct);
+
+      const labels = {
+        wall: { text: "Levantando parede de tijolos", speech: "Levantando parede", color: "#f97316", tx: 340, ty: 255 },
+        plaster: { text: "Aplicando reboco na parede", speech: "Aplicando reboco", color: "#cbd5e1", tx: 310, ty: 262 },
+        floor: { text: "Assentando piso cerâmico", speech: "Assentando piso", color: "#00e5ff", tx: 350, ty: 278 },
+        paint: { text: "Executando pintura da casa", speech: "Executando pintura", color: "#10b981", tx: 290, ty: 256 }
+      };
+
+      const cfg = labels[serviceKey];
+      if (me && isManualPlayer) {
+        me.x = cfg.tx + (Math.random() - 0.5) * 36;
+        me.y = cfg.ty + (Math.random() - 0.5) * 16;
+        me.xp += 15;
+        playerXp += 15;
+        document.getElementById("hudXp").textContent = `${playerXp} XP`;
+        spawnParticles(me.x, me.y - 16, cfg.color);
+      }
+
+      buildPoints = Math.min(MAX_BUILD_POINTS, buildPoints + (isManualPlayer ? 18 : 5));
+      document.getElementById("liveActionText").textContent =
+        `${me ? me.role : "Equipe"}: ${cfg.text} (${serviceProgress[serviceKey]}%)`;
+      speakText(`${cfg.speech}, ${serviceProgress[serviceKey]} por cento`, isManualPlayer);
+
+      updateProgressUI();
+      updateRosterUI();
+    }
+
+    function performWork(worker, isManualPlayer = false) {
+      if (buildPoints >= MAX_BUILD_POINTS) return;
+      const currentStage = Math.min(5, Math.floor((buildPoints / MAX_BUILD_POINTS) * 6));
+      const bonus = worker.stageFocus === currentStage ? 3 : 2;
+      const gain = isManualPlayer ? bonus + 3 : bonus;
+
+      buildPoints = Math.min(MAX_BUILD_POINTS, buildPoints + gain);
+      worker.xp += gain * 5;
+      if (worker.id === selectedProfessionId) {
+        playerXp += gain * 5;
+        document.getElementById("hudXp").textContent = `${playerXp} XP`;
+      }
+
+      if (currentStage <= 1) serviceProgress.wall = Math.min(100, serviceProgress.wall + (isManualPlayer ? 6 : 2));
+      else if (currentStage === 2) serviceProgress.floor = Math.min(100, serviceProgress.floor + (isManualPlayer ? 6 : 2));
+      else if (currentStage >= 5) {
+        serviceProgress.plaster = Math.min(100, serviceProgress.plaster + (isManualPlayer ? 6 : 2));
+        serviceProgress.paint = Math.min(100, serviceProgress.paint + (isManualPlayer ? 6 : 2));
+      }
+
+      spawnParticles(worker.x, worker.y - 16, worker.stripe);
+      if (isManualPlayer || Math.random() < 0.22) {
+        const msg = `${worker.role}: ${worker.task} (+${gain * 5} XP)`;
+        document.getElementById("liveActionText").textContent = msg;
+        if (isManualPlayer) speakText(worker.task, true);
+      }
+      updateProgressUI();
+      updateRosterUI();
+    }
+
+    function updateProgressUI() {
+      const pct = Math.min(100, Math.floor((buildPoints / MAX_BUILD_POINTS) * 100));
+      const stageIdx = Math.min(5, Math.floor((buildPoints / MAX_BUILD_POINTS) * 6));
+      document.getElementById("hudProgress").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("stageLabel").textContent =
+        pct >= 100 ? "CASA CONCLUÍDA! OBRA 100% ENTREGUE!" : STAGES[stageIdx];
+
+      document.getElementById("meterWall").textContent = `Parede: ${serviceProgress.wall}%`;
+      document.getElementById("meterPlaster").textContent = `Reboco: ${serviceProgress.plaster}%`;
+      document.getElementById("meterFloor").textContent = `Piso: ${serviceProgress.floor}%`;
+      document.getElementById("meterPaint").textContent = `Pintura: ${serviceProgress.paint}%`;
+
+      document.getElementById("pctBtnWall").textContent = `${serviceProgress.wall}%`;
+      document.getElementById("pctBtnPlaster").textContent = `${serviceProgress.plaster}%`;
+      document.getElementById("pctBtnFloor").textContent = `${serviceProgress.floor}%`;
+      document.getElementById("pctBtnPaint").textContent = `${serviceProgress.paint}%`;
+    }
+
+    function drawConstructionSite() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "rgba(0, 229, 255, 0.06)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < canvas.width; gx += 35) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
+      }
+      for (let gy = 0; gy < canvas.height; gy += 35) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
+      }
+
+      ctx.fillStyle = "#0d1726";
+      ctx.fillRect(0, 250, canvas.width, 85);
+      ctx.strokeStyle = "#00e5ff";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, 250); ctx.lineTo(canvas.width, 250); ctx.stroke();
+
+      ctx.fillStyle = "#b45309";
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          ctx.fillRect(24 + c * 15, 238 - r * 9, 13, 7);
+        }
+      }
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "bold 10px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("TIJOLOS", 26, 200);
+
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.arc(635, 226, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(622, 238, 26, 12);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("BETONEIRA", 608, 200);
+
+      const ratio = buildPoints / MAX_BUILD_POINTS;
+      const houseX = 180;
+      const houseW = 340;
+      const baseY = 250;
+
+      if (ratio > 0.02 || serviceProgress.wall > 0 || serviceProgress.floor > 0) {
+        const w = houseW * Math.max(0.2, Math.min(1, ratio / 0.16));
+        ctx.fillStyle = "#475569";
+        ctx.fillRect(houseX - 8, baseY - 10, w + 16, 12);
+      }
+
+      if (serviceProgress.floor > 0 || ratio > 0.45) {
+        const floorFactor = Math.max(serviceProgress.floor / 100, ratio > 0.45 ? (ratio - 0.45) / 0.35 : 0);
+        const clampedFloor = Math.min(1, floorFactor);
+        const fW = houseW * clampedFloor;
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillRect(houseX, baseY - 4, fW, 6);
+        ctx.strokeStyle = "#00e5ff";
+        ctx.lineWidth = 1;
+        for (let tx = houseX + 20; tx < houseX + fW; tx += 24) {
+          ctx.beginPath();
+          ctx.moveTo(tx, baseY - 4);
+          ctx.lineTo(tx, baseY + 2);
+          ctx.stroke();
+        }
+      }
+
+      const wallFactor = Math.max(
+        serviceProgress.wall / 100,
+        ratio > 0.16 ? Math.min(1, (ratio - 0.16) / 0.29) : 0
+      );
+      if (wallFactor > 0) {
+        const maxWallH = 115;
+        const curH = maxWallH * Math.min(1, wallFactor);
+
+        let wallFill = "#9a3412";
+        if (serviceProgress.paint >= 50 || ratio > 0.85) wallFill = "#1e293b";
+        else if (serviceProgress.plaster >= 40) wallFill = "#64748b";
+
+        ctx.fillStyle = wallFill;
+        ctx.fillRect(houseX, baseY - 10 - curH, houseW, curH);
+
+        if (serviceProgress.plaster < 80) {
+          ctx.strokeStyle = "#fdba74";
+          ctx.lineWidth = 1;
+          for (let y = baseY - 18; y > baseY - 10 - curH; y -= 12) {
+            ctx.beginPath();
+            ctx.moveTo(houseX, y);
+            ctx.lineTo(houseX + houseW, y);
+            ctx.stroke();
+          }
+        }
+
+        if (serviceProgress.plaster > 0 && serviceProgress.plaster < 100) {
+          ctx.fillStyle = "rgba(226, 232, 240, 0.35)";
+          ctx.fillRect(houseX, baseY - 10 - curH, houseW * (serviceProgress.plaster / 100), curH);
+        }
+
+        if (serviceProgress.paint > 0) {
+          ctx.fillStyle = "rgba(16, 185, 129, 0.22)";
+          ctx.fillRect(houseX, baseY - 10 - curH, houseW * (serviceProgress.paint / 100), curH);
+        }
+
+        if (curH > 55) {
+          ctx.fillStyle = (serviceProgress.paint >= 70 || ratio > 0.88) ? "#0284c7" : "#05080f";
+          ctx.fillRect(houseX + 45, baseY - 78, 42, 68);
+          ctx.strokeStyle = "#00e5ff";
+          ctx.strokeRect(houseX + 45, baseY - 78, 42, 68);
+        }
+
+        if (curH > 75) {
+          const lit = serviceProgress.paint >= 80 || ratio >= 0.95;
+          ctx.fillStyle = lit ? "rgba(250, 204, 21, 0.55)" : "#05080f";
+          ctx.fillRect(houseX + 135, baseY - 82, 54, 42);
+          ctx.fillRect(houseX + 235, baseY - 82, 54, 42);
+          ctx.strokeStyle = "#00e5ff";
+          ctx.strokeRect(houseX + 135, baseY - 82, 54, 42);
+          ctx.strokeRect(houseX + 235, baseY - 82, 54, 42);
+        }
+      }
+
+      if (ratio > 0.45) {
+        const slabProgress = Math.min(1, (ratio - 0.45) / 0.17);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillRect(houseX - 10, baseY - 135, (houseW + 20) * slabProgress, 11);
+      }
+
+      if (ratio > 0.62) {
+        const roofProgress = Math.min(1, (ratio - 0.62) / 0.16);
+        ctx.fillStyle = serviceProgress.paint >= 80 ? "#10b981" : "#dc2626";
+        ctx.beginPath();
+        ctx.moveTo(houseX - 18, baseY - 135);
+        ctx.lineTo(houseX + houseW / 2, baseY - 135 - 68 * roofProgress);
+        ctx.lineTo(houseX + houseW + 18, baseY - 135);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#fca5a5";
+        ctx.stroke();
+      }
+
+      if (ratio > 0.78) {
+        ctx.fillStyle = "#0284c7";
+        ctx.fillRect(houseX + houseW - 55, baseY - 165, 34, 26);
+        ctx.strokeStyle = "#facc15";
+        ctx.beginPath();
+        ctx.moveTo(houseX + 12, baseY - 135);
+        ctx.lineTo(houseX + 12, baseY - 175);
+        ctx.stroke();
+      }
+    }
+
+    function drawWorkerTool(w, bounce) {
+      const tx = w.x + 10;
+      const ty = w.y - 14 + bounce;
+      ctx.save();
+      switch (w.tool) {
+        case "blueprint":
+          ctx.fillStyle = "#00e5ff";
+          ctx.fillRect(tx - 2, ty - 5, 7, 9);
+          break;
+        case "shovel":
+          ctx.strokeStyle = "#d97706";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(tx, ty + 8); ctx.lineTo(tx + 3, ty - 10); ctx.stroke();
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillRect(tx + 1, ty - 13, 5, 5);
+          break;
+        case "bucket":
+          ctx.fillStyle = "#38bdf8";
+          ctx.fillRect(tx - 3, ty, 7, 7);
+          break;
+        case "trowel":
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + 7, ty - 3); ctx.lineTo(tx + 5, ty + 3); ctx.fill();
+          break;
+        case "rebar":
+          ctx.strokeStyle = "#eab308";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(tx - 1, ty + 7); ctx.lineTo(tx + 4, ty - 11); ctx.stroke();
+          break;
+        case "hammer":
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(tx, ty + 4); ctx.lineTo(tx, ty - 6); ctx.stroke();
+          ctx.fillStyle = "#cbd5e1";
+          ctx.fillRect(tx - 3, ty - 8, 7, 3);
+          break;
+        case "tile":
+          ctx.fillStyle = "#ef4444";
+          ctx.fillRect(tx - 2, ty - 3, 8, 5);
+          break;
+        case "pipe":
+          ctx.strokeStyle = "#06b6d4";
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(tx - 1, ty + 6); ctx.lineTo(tx + 4, ty - 8); ctx.stroke();
+          break;
+        case "wire":
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(tx + 2, ty, 4, 0, Math.PI * 1.6); ctx.stroke();
+          break;
+        case "roller":
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(tx, ty + 6); ctx.lineTo(tx + 3, ty - 8); ctx.stroke();
+          ctx.fillStyle = "#10b981";
+          ctx.fillRect(tx, ty - 11, 8, 4);
+          break;
+      }
+      ctx.restore();
+    }
+
+    function drawWorker(w) {
+      const isYou = w.id === selectedProfessionId;
+      const bounce = Math.sin(w.stepPhase) * 2.4;
+
+      ctx.fillStyle = "rgba(0,0,0,0.48)";
+      ctx.beginPath();
+      ctx.ellipse(w.x, w.y + 5, 11, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = w.pants;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(w.x - 4, w.y - 8);
+      ctx.lineTo(w.x - 5, w.y + 3 + bounce * 0.4);
+      ctx.moveTo(w.x + 4, w.y - 8);
+      ctx.lineTo(w.x + 5, w.y + 3 - bounce * 0.4);
+      ctx.stroke();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(w.x - 7, w.y + 2 + bounce * 0.4, 4, 3);
+      ctx.fillRect(w.x + 3, w.y + 2 - bounce * 0.4, 4, 3);
+
+      ctx.fillStyle = w.shirt;
+      ctx.fillRect(w.x - 7.5, w.y - 22 + bounce, 15, 15);
+
+      ctx.fillStyle = w.stripe;
+      ctx.fillRect(w.x - 7.5, w.y - 14 + bounce, 15, 2.5);
+      ctx.fillRect(w.x - 5, w.y - 22 + bounce, 2, 15);
+      ctx.fillRect(w.x + 3, w.y - 22 + bounce, 2, 15);
+
+      ctx.strokeStyle = w.shirt;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(w.x - 8, w.y - 20 + bounce);
+      ctx.lineTo(w.x - 10, w.y - 11 - bounce * 0.3);
+      ctx.moveTo(w.x + 8, w.y - 20 + bounce);
+      ctx.lineTo(w.x + 10, w.y - 12 + bounce * 0.3);
+      ctx.stroke();
+
+      drawWorkerTool(w, bounce);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.beginPath();
+      ctx.arc(w.x, w.y - 28 + bounce, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = w.hat;
+      ctx.beginPath();
+      ctx.arc(w.x, w.y - 30 + bounce, 6.8, Math.PI, 0);
+      ctx.fill();
+      ctx.fillRect(w.x - 8, w.y - 30.5 + bounce, 16, 2);
+
+      if (isYou) {
+        ctx.strokeStyle = autoPilot ? "#10b981" : "#00e5ff";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y - 16, 21, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = autoPilot ? "#10b981" : "#00e5ff";
+        ctx.font = "bold 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(autoPilot ? `🤖 ${playerName}` : `★ ${playerName}`, w.x, w.y - 43);
+      } else {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "9px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(w.role.split(" ")[0], w.x, w.y - 40);
+      }
+    }
+
+    function updateSimulation() {
+      workers.forEach(w => {
+        const isYou = w.id === selectedProfessionId;
+
+        if (isYou && !autoPilot) {
+          const speed = 2.6;
+          let moved = false;
+          if (keys.left) { w.x -= speed; moved = true; }
+          if (keys.right) { w.x += speed; moved = true; }
+          if (keys.up) { w.y -= speed; moved = true; }
+          if (keys.down) { w.y += speed; moved = true; }
+
+          w.x = Math.max(20, Math.min(680, w.x));
+          w.y = Math.max(246, Math.min(318, w.y));
+          if (moved) w.stepPhase += 0.25;
+        } else {
+          const dx = w.targetX - w.x;
+          const dy = w.targetY - w.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist > 6) {
+            w.x += (dx / dist) * 1.45;
+            w.y += (dy / dist) * 1.1;
+            w.stepPhase += 0.2;
+          } else {
+            w.cooldown++;
+            if (w.cooldown > 45) {
+              w.cooldown = 0;
+              performWork(w, false);
+              if (w.holding === "tijolo") {
+                w.holding = "obra";
+                w.targetX = 185 + Math.random() * 330;
+                w.targetY = 252 + Math.random() * 55;
+              } else {
+                w.holding = "tijolo";
+                w.targetX = Math.random() < 0.5 ? 55 : 620;
+                w.targetY = 258 + Math.random() * 45;
+              }
+            }
+          }
+        }
+      });
+
+      particles.forEach(pt => {
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.life--;
+      });
+      particles = particles.filter(pt => pt.life > 0);
+    }
+
+    function loop() {
+      drawConstructionSite();
+      updateSimulation();
+
+      [...workers].sort((a, b) => a.y - b.y).forEach(drawWorker);
+
+      particles.forEach(pt => {
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x, pt.y, 3, 3);
+      });
+
+      requestAnimationFrame(loop);
+    }
+
+    document.getElementById("startWorkBtn").onclick = () => {
+      const typed = document.getElementById("playerNameInput").value.trim();
+      playerName = typed || "Mestre José";
+      document.getElementById("lobbyModal").style.display = "none";
+      initWorkers();
+      const chosen = PROFESSIONS[selectedProfessionId];
+      document.getElementById("playerRoleBadge").textContent = `Você: ${chosen.role}`;
+      const msg = `${playerName} entrou com uniforme de ${chosen.role}!`;
+      document.getElementById("liveActionText").textContent = msg;
+      speakText(msg, true);
+    };
+
+    document.getElementById("switchWorkerBtn").onclick = () => {
+      renderLobbyChoices();
+      document.getElementById("lobbyModal").style.display = "flex";
+    };
+
+    document.getElementById("btnRaiseWall").onclick = () => applySpecificService("wall", true);
+    document.getElementById("btnPlaster").onclick = () => applySpecificService("plaster", true);
+    document.getElementById("btnFloor").onclick = () => applySpecificService("floor", true);
+    document.getElementById("btnPaint").onclick = () => applySpecificService("paint", true);
+
+    document.getElementById("workActionBtn").onclick = () => {
+      const me = workers.find(w => w.id === selectedProfessionId);
+      if (me) performWork(me, true);
+    };
+
+    document.getElementById("topAiToggleBtn").onclick = toggleAiMode;
+    document.getElementById("toggleAutoBtn").onclick = toggleAiMode;
+
+    document.getElementById("topVoiceToggleBtn").onclick = toggleVoiceMode;
+    document.getElementById("toggleVoiceBtn").onclick = toggleVoiceMode;
+    document.getElementById("micCommandBtn").onclick = listenVoiceCommand;
+
+    document.getElementById("resetHouseBtn").onclick = () => {
+      buildPoints = 0;
+      serviceProgress = { wall: 0, plaster: 0, floor: 0, paint: 0 };
+      updateProgressUI();
+      const msg = "Terreno limpo! Iniciando nova casa.";
+      document.getElementById("liveActionText").textContent = msg;
+      speakText(msg, true);
+    };
+
+    document.querySelectorAll(".ctrl-btn").forEach(btn => {
+      const dir = btn.dataset.dir;
+      const start = (ev) => { ev.preventDefault(); keys[dir] = true; };
+      const end = (ev) => { ev.preventDefault(); keys[dir] = false; };
+      btn.addEventListener("touchstart", start, { passive: false });
+      btn.addEventListener("touchend", end, { passive: false });
+      btn.addEventListener("mousedown", start);
+      btn.addEventListener("mouseup", end);
+      btn.addEventListener("mouseleave", end);
+    });
+
+    window.addEventListener("keydown", e => {
+      if (e.key === "ArrowUp" || e.key === "w") keys.up = true;
+      if (e.key === "ArrowDown" || e.key === "s") keys.down = true;
+      if (e.key === "ArrowLeft" || e.key === "a") keys.left = true;
+      if (e.key === "ArrowRight" || e.key === "d") keys.right = true;
+      if (e.key === " ") {
+        const me = workers.find(w => w.id === selectedProfessionId);
+        if (me) performWork(me, true);
+      }
+    });
+    window.addEventListener("keyup", e => {
+      if (e.key === "ArrowUp" || e.key === "w") keys.up = false;
+      if (e.key === "ArrowDown" || e.key === "s") keys.down = false;
+      if (e.key === "ArrowLeft" || e.key === "a") keys.left = false;
+      if (e.key === "ArrowRight" || e.key === "d") keys.right = false;
+    });
+
+    initWorkers();
+    syncAiButtonsUI();
+    syncVoiceButtonsUI();
+    loop();
+  </script>
+</body>
+</html>
